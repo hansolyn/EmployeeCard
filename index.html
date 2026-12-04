@@ -248,7 +248,8 @@ table.promo td.why{color:var(--sub);white-space:normal;min-width:200px}
 
 /* 상단 바: 1줄 제목·더보기, 2줄 기준일·검색·민감 정보 숨김 */
 .tb-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
-.tools .field.grow{flex:0 1 260px}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
+.tools .field.grow{flex:0 1 240px}
 .tools .field.grow input{width:100%}
 .more{position:relative}
 #moreBtn .cnt{margin-left:2px}
@@ -270,6 +271,7 @@ body:not(.has-data) [data-need]{display:none !important}
   .filters::-webkit-scrollbar{display:none}
   .filters .field,.filters .reset{flex:none}
 }
+@media (max-width:860px){.topbar .brand{flex:1 1 auto}.tools{order:3;flex:1 1 100%;flex-wrap:wrap}}
 
 </style>
 </head>
@@ -278,6 +280,11 @@ body:not(.has-data) [data-need]{display:none !important}
   <header class="topbar">
     <div class="tb-row">
       <div class="brand">인사기록 대시보드<small id="fileLabel">엑셀 파일을 선택해 주세요</small></div>
+      <div class="tools hidden" id="tools">
+        <div class="field"><label for="baseDate">기준일</label><input type="date" id="baseDate"></div>
+        <div class="field grow"><label for="q">검색</label><input type="search" id="q" placeholder="성명 또는 사번"></div>
+        <label class="switch" id="hideSwitch"><input type="checkbox" id="hide">민감 정보 숨김</label>
+      </div>
       <span class="spacer"></span>
       <div class="more" id="more">
         <button class="btn" id="moreBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="moreMenu">더보기<span class="cnt hidden" id="moreCnt"></span></button>
@@ -291,11 +298,6 @@ body:not(.has-data) [data-need]{display:none !important}
           <div class="mi-theme"><span>화면</span><div class="seg" id="themeSeg" aria-label="화면 모드"><button data-theme="a">라이트</button><button data-theme="c">다크</button></div></div>
         </div>
       </div>
-    </div>
-    <div class="tb-row tools hidden" id="tools">
-      <div class="field"><label for="baseDate">기준일</label><input type="date" id="baseDate"></div>
-      <div class="field grow"><label for="q">검색</label><input type="search" id="q" placeholder="성명 또는 사번"></div>
-      <label class="switch" id="hideSwitch"><input type="checkbox" id="hide">민감 정보 숨김</label>
     </div>
   </header>
   <aside class="filters hidden" id="filters">
